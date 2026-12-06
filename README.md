@@ -1,4 +1,4 @@
-# Wren
+# Albert
 
 A small, readable UCI chess engine in safe Rust (~1,500 lines, no dependencies).
 Designed to be easy to test, easy to submit to rating lists, and easy to extend.
@@ -7,12 +7,12 @@ Rust 1.70+ is required.
 
 ## Build
 
-    cargo build --release          # binary: target/release/wren
+    cargo build --release          # binary: target/release/Albert
     cargo test --release           # perft + hash-consistency tests: RUN THESE FIRST
 
-Then, from any UCI GUI (Arena, Cute Chess, Lucas Chess) add `wren`, or try it by hand:
+Then, from any UCI GUI (Arena, Cute Chess, Lucas Chess) add `Albert`, or try it by hand:
 
-    $ ./target/release/wren
+    $ ./target/release/Albert
     uci
     position startpos moves e2e4
     go movetime 1000
@@ -36,12 +36,12 @@ Option: `Hash` (MB, default 16).
 
 ## Before you release it (CCRL-style checklist)
 
-1. Change `AUTHOR` in `src/uci.rs`, and check the name `Wren` isn't already used by another engine.
+1. Change `AUTHOR` in `src/uci.rs`, and check the name `Albert` isn't already used by another engine.
 2. `cargo test --release` passes (perft proves move generation is correct).
 3. Play it against itself and against a few known engines with cutechess-cli to make sure it never
    crashes, loses on time, or plays illegal moves, e.g.:
 
-       cutechess-cli -engine cmd=./wren name=wren -engine cmd=stockfish name=sf option.UCI_LimitStrength=true option.UCI_Elo=1800 \
+       cutechess-cli -engine cmd=./Albert name=Albert -engine cmd=stockfish name=sf option.UCI_LimitStrength=true option.UCI_Elo=1800 \
          -each proto=uci tc=10+0.1 -rounds 100 -games 2 -repeat -concurrency 2 -pgnout games.pgn
 
    Use that result to quote a rough Elo in your announcement.
