@@ -12,7 +12,7 @@ Rust 1.70+ is required.
 
 Option: `Hash` (MB, default 16).
 
-## What's inside
+## Inside:
 
 | Part | Approach |
 |---|---|
